@@ -163,6 +163,8 @@
         }
         .alt .sub { display: block; font-size: 12px; color: var(--muted); margin-top: 1px; word-break: break-all; }
         .alt b { font-weight: 600; }
+        .col-note { margin: 0 12px 6px; font-size: 12.5px; color: var(--muted); }
+        .col-head { padding: 10px 12px 2px; font-size: 14px; font-weight: 700; color: var(--ink); }
 
         /* 提示 + 签到 */
         .tips {
@@ -246,20 +248,43 @@
             </a>
         </section>
 
-        <!-- 全部线路 -->
-        <section class="card lines">
+        <!-- 第一栏：国内入口（由派发名单生成，可能随时更换） -->
+        <section class="card lines" id="col-rotation">
             <div class="lines-head">
-                <span class="t">全部线路</span>
+                <span class="t">国内入口</span>
                 <button id="retest-btn" class="retest" type="button">
                     <svg viewBox="0 0 24 24" fill="none"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 4v4h-4M21 12a9 9 0 0 1-15 6.7L3 16M3 20v-4h4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                     重新测速
                 </button>
             </div>
+            <div class="col-note">这些入口可能随时更换，打不开时请回本页查看最新地址。</div>
             <div id="rotation-list">
                 <a class="line" data-probe href="https://www.lumivale.xyz" target="_blank" rel="noopener"><span class="rank">·</span><span class="host">www.lumivale.xyz</span><span class="status testing">测速中</span></a>
                 <a class="line" data-probe href="https://www.moonlitquay.com" target="_blank" rel="noopener"><span class="rank">·</span><span class="host">www.moonlitquay.com</span><span class="status testing">测速中</span></a>
                 <a class="line" data-probe href="https://www.starlitnook.com" target="_blank" rel="noopener"><span class="rank">·</span><span class="host">www.starlitnook.com</span><span class="status testing">测速中</span></a>
 </div>
+        </section>
+
+        <!-- 第二栏：长期地址（海外访问） -->
+        <section class="card alts" id="col-longterm">
+            <div class="col-head">长期地址（海外访问）</div>
+            <div class="col-note">这几个是长期稳定地址，在海外可以直接访问。</div>
+            <a class="alt" href="https://www.dzmm.ai" target="_blank" rel="noopener">
+                <span class="ico">🌐</span>
+                <span><b>www.dzmm.ai</b></span>
+            </a>
+            <a class="alt" href="https://www.dzmm.io" target="_blank" rel="noopener">
+                <span class="ico">🌐</span>
+                <span><b>www.dzmm.io</b></span>
+            </a>
+            <a class="alt" href="https://www.laopo.ai" target="_blank" rel="noopener">
+                <span class="ico">🌐</span>
+                <span><b>www.laopo.ai</b></span>
+            </a>
+            <a class="alt" href="https://www.saibolaopo.com" target="_blank" rel="noopener">
+                <span class="ico">🌐</span>
+                <span><b>www.saibolaopo.com</b></span>
+            </a>
         </section>
 
         <!-- 发邮件拿最新地址：点击复制邮箱，不跳转邮件 App -->
@@ -271,12 +296,8 @@
             </button>
         </section>
 
-        <!-- 海外 / 永久 -->
+        <!-- 永久收藏本页 -->
         <section class="card alts">
-            <a class="alt" href="https://www.dzmm.ai" target="_blank" rel="noopener">
-                <span class="ico">🌐</span>
-                <span><b>海外访问地址</b><span class="sub">www.dzmm.ai</span></span>
-            </a>
             <a class="alt" href="https://dzmm-home.github.io/dzmm-addr/" target="_blank" rel="noopener">
                 <span class="ico">🔖</span>
                 <span><b>永久收藏地址（请收藏本页）</b><span class="sub">dzmm-home.github.io/dzmm-addr</span></span>
@@ -285,7 +306,7 @@
 
         <div class="tips">
             💡 <b>建议收藏本页</b>：电脑按 <b>Ctrl+D</b>，手机点浏览器分享 → <b>添加到主屏幕</b>。换线路随时回来自动重测。<br>
-            本页线路均为<b>国内可直接访问</b>地址；某条打不开时，点上方<b>最快线路</b>即可。
+            第一栏是<b>国内可直接访问</b>的入口，可能随时更换；某条打不开时，点上方<b>最快线路</b>即可。第二栏是<b>长期地址</b>，供海外访问。
         </div>
 
         <div class="copy-tip" id="copy-tip" role="status" aria-live="polite" hidden>
@@ -599,7 +620,7 @@
                         heroMeta.textContent = '延迟 ' + Math.round(best.median) + 'ms · 共 ' + okCount + '/' + results.length + ' 条可用，点上方直接进入';
                     } else {
                         heroLabel.innerHTML = '已为你保留默认入口';
-                        heroMeta.textContent = '当前网络实测都不顺，可先点上方默认线路，或试下方海外访问地址';
+                        heroMeta.textContent = '当前网络实测都不顺，可先点上方默认线路，或试下方长期地址（海外访问）';
                     }
                     if (retestBtn) retestBtn.disabled = false;
                 }
